@@ -5,8 +5,8 @@
 
 from pyrogram import filters, types
 
-from anony import anon, app, db, lang
-from anony.helpers import buttons, can_manage_vc
+from FemlyMusic import anon, app, db, lang
+from FemlyMusic.helpers import buttons, can_manage_vc
 
 
 @app.on_message(filters.command(["resume"]) & filters.group & ~app.bl_users)

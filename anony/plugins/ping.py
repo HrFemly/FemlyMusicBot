@@ -7,8 +7,8 @@ import time
 import psutil
 
 from pyrogram import filters, types
-from anony import app, anon, boot, config, lang
-from anony.helpers import buttons
+from FemlyMusic import app, anon, boot, config, lang
+from FemlyMusic.helpers import buttons
 
 
 @app.on_message(filters.command(["alive", "ping"]) & ~app.bl_users)

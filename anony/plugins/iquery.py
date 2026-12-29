@@ -6,8 +6,8 @@
 from py_yt import VideosSearch
 from pyrogram import types
 
-from anony import app
-from anony.helpers import buttons
+from FemlyMusic import app
+from FemlyMusic.helpers import buttons
 
 
 @app.on_inline_query(~app.bl_users)

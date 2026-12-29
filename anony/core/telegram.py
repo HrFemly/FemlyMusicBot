@@ -9,8 +9,8 @@ import time
 
 from pyrogram import types
 
-from anony import config, logger
-from anony.helpers import Media, buttons, utils
+from FemlyMusic import config, logger
+from FemlyMusic.helpers import Media, buttons, utils
 
 
 class Telegram:

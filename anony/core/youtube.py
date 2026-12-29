@@ -13,8 +13,8 @@ from pathlib import Path
 
 from py_yt import Playlist, VideosSearch
 
-from anony import logger
-from anony.helpers import Track, utils
+from FemlyMusic import logger
+from FemlyMusic.helpers import Track, utils
 
 
 class DummyLogger:
@@ -32,7 +32,7 @@ class YouTube:
         self.base = "https://www.youtube.com/watch?v="
         self.cookies = []
         self.checked = False
-        self.cookie_dir = "anony/cookies"
+        self.cookie_dir = "FemlyMusic/cookies"
         self.warned = False
         self.regex = re.compile(
             r"(https?://)?(www\.|m\.|music\.)?"

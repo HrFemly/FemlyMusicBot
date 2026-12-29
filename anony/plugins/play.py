@@ -7,9 +7,9 @@ from pathlib import Path
 
 from pyrogram import filters, types
 
-from anony import anon, app, config, db, lang, queue, tg, yt
-from anony.helpers import buttons, utils
-from anony.helpers._play import checkUB
+from FemlyMusic import anon, app, config, db, lang, queue, tg, yt
+from FemlyMusic.helpers import buttons, utils
+from FemlyMusic.helpers._play import checkUB
 
 
 def playlist_to_queue(chat_id: int, tracks: list) -> str:

@@ -6,7 +6,7 @@
 import shutil
 from pathlib import Path
 
-from anony import logger
+from FemlyMusic import logger
 
 
 def ensure_dirs():

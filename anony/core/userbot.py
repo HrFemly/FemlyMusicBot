@@ -5,7 +5,7 @@
 
 from pyrogram import Client
 
-from anony import config, logger
+from FemlyMusic import config, logger
 
 
 class Userbot(Client):

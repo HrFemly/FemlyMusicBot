@@ -86,7 +86,7 @@ mv sample.env .env
 # Edit .env with your credentials
 
 # Start the bot
-uv run python3 -m anony
+uv run python3 -m FemlyMusic
 
 > ⭐ or use Git Bash or WSL to run `bash start`.
 ```

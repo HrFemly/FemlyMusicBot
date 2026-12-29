@@ -7,8 +7,8 @@ import re
 
 from pyrogram import errors, filters, types
 
-from anony import anon, app, db, lang, queue, tg, yt
-from anony.helpers import admin_check, buttons, can_manage_vc
+from FemlyMusic import anon, app, db, lang, queue, tg, yt
+from FemlyMusic.helpers import admin_check, buttons, can_manage_vc
 
 
 @app.on_callback_query(filters.regex("cancel_dl") & ~app.bl_users)

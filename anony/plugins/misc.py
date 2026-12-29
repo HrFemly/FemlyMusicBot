@@ -8,8 +8,8 @@ import asyncio
 
 from pyrogram import enums, errors, filters, types
 
-from anony import anon, app, config, db, lang, queue, tasks, userbot, yt
-from anony.helpers import buttons
+from FemlyMusic import anon, app, config, db, lang, queue, tasks, userbot, yt
+from FemlyMusic.helpers import buttons
 
 
 @app.on_message(filters.video_chat_started, group=19)

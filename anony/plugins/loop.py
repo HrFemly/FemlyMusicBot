@@ -5,8 +5,8 @@
 
 from pyrogram import filters, types
 
-from anony import app, db, lang
-from anony.helpers import can_manage_vc
+from FemlyMusic import app, db, lang
+from FemlyMusic.helpers import can_manage_vc
 
 
 @app.on_message(filters.command(["loop"]) & filters.group & ~app.bl_users)

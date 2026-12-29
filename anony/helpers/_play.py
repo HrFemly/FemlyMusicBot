@@ -7,8 +7,8 @@ import asyncio
 
 from pyrogram import enums, errors, types
 
-from anony import app, config, db, logger, queue, yt
-from anony.helpers import utils
+from FemlyMusic import app, config, db, logger, queue, yt
+from FemlyMusic.helpers import utils
 
 
 def checkUB(play):

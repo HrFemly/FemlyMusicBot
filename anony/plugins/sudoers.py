@@ -5,8 +5,8 @@
 
 from pyrogram import filters, types
 
-from anony import app, db, lang
-from anony.helpers import utils
+from FemlyMusic import app, db, lang
+from FemlyMusic.helpers import utils
 
 
 @app.on_message(filters.command(["addsudo", "delsudo", "rmsudo"]) & filters.user(app.owner))

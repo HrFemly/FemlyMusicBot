@@ -12,8 +12,8 @@ import psutil
 from pyrogram import __version__, filters, types
 from pytgcalls import __version__ as pytgver
 
-from anony import app, config, db, lang, userbot
-from anony.plugins import all_modules
+from FemlyMusic import app, config, db, lang, userbot
+from FemlyMusic.plugins import all_modules
 
 
 @app.on_message(filters.command(["stats"]) & filters.group & ~app.bl_users)

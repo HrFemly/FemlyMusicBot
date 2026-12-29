@@ -8,7 +8,7 @@ import asyncio
 
 from pyrogram import errors, filters, types
 
-from anony import app, db, lang
+from FemlyMusic import app, db, lang
 
 
 broadcasting = asyncio.Lock()

@@ -5,8 +5,8 @@
 
 from pyrogram import types
 
-from anony import app, config, lang
-from anony.core.lang import lang_codes
+from FemlyMusic import app, config, lang
+from FemlyMusic.core.lang import lang_codes
 
 
 class Inline:

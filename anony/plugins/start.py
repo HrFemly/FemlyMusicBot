@@ -5,8 +5,8 @@
 import asyncio
 from pyrogram import enums, filters, types
 
-from anony import app, config, db, lang
-from anony.helpers import buttons, utils
+from FemlyMusic import app, config, db, lang
+from FemlyMusic.helpers import buttons, utils
 
 
 @app.on_message(filters.command(["help"]) & filters.private & ~app.bl_users)

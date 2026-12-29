@@ -7,9 +7,9 @@ import asyncio
 import signal
 import importlib
 
-from anony import (anon, app, config, db, logger,
+from FemlyMusic import (anon, app, config, db, logger,
                    stop, thumb, userbot, yt)
-from anony.plugins import all_modules
+from FemlyMusic.plugins import all_modules
 
 
 async def idle():
@@ -36,7 +36,7 @@ async def main():
     await thumb.start()
 
     for module in all_modules:
-        importlib.import_module(f"anony.plugins.{module}")
+        importlib.import_module(f"FemlyMusic.plugins.{module}")
     logger.info(f"Loaded {len(all_modules)} modules.")
 
     if config.COOKIES_URL:

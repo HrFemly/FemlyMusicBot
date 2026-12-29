@@ -7,8 +7,8 @@ import time
 
 from pyrogram import filters, types
 
-from anony import app, db, lang
-from anony.helpers import admin_check, is_admin, utils
+from FemlyMusic import app, db, lang
+from FemlyMusic.helpers import admin_check, is_admin, utils
 
 
 @app.on_message(filters.command(["auth", "unauth"]) & filters.group & ~app.bl_users)

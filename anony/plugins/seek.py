@@ -5,8 +5,8 @@
 
 from pyrogram import filters, types
 
-from anony import anon, app, db, lang, queue
-from anony.helpers import can_manage_vc
+from FemlyMusic import anon, app, db, lang, queue
+from FemlyMusic.helpers import can_manage_vc
 
 
 @app.on_message(filters.command(["seek", "seekback"]) & filters.group & ~app.bl_users)

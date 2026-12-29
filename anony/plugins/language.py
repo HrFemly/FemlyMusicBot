@@ -5,8 +5,8 @@
 
 from pyrogram import filters, types
 
-from anony import app, db, lang
-from anony.helpers import admin_check, buttons
+from FemlyMusic import app, db, lang
+from FemlyMusic.helpers import admin_check, buttons
 
 
 @app.on_message(filters.command(["lang", "language"]) & ~app.bl_users)

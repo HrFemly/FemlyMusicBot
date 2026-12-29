@@ -7,7 +7,7 @@ from functools import wraps
 
 from pyrogram import StopPropagation, enums, types
 
-from anony import app, db
+from FemlyMusic import app, db
 
 
 def admin_check(func):
