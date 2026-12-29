@@ -1,6 +1,6 @@
 # Copyright (c) 2025 HrFemly
 # Licensed under the MIT License.
-# This file is part of AnonXMusic
+# This file is part of FemlyMusicBot
 
 
 from pyrogram import types
@@ -153,7 +153,7 @@ class Inline:
                 [
                     self.ikb(
                         text=lang["source"],
-                        url="https://github.com/HrFemly/AnonXMusic",
+                        url="https://github.com/HrFemly/FemlyMusicBot",
                     )
                 ]
             ]

@@ -189,7 +189,7 @@ wheels = [
 ]
 
 [[package]]
-name = "anonxmusic"
+name = "FemlyMusicBot"
 version = "3.0.3"
 source = { virtual = "." }
 dependencies = [

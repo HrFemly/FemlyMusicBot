@@ -1,6 +1,6 @@
 # Copyright (c) 2025 HrFemly
 # Licensed under the MIT License.
-# This file is part of AnonXMusic
+# This file is part of FemlyMusicBot
 
 
 import re
