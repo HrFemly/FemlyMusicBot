@@ -152,8 +152,8 @@ class Inline:
             rows += [
                 [
                     self.ikb(
-                        text=lang["source"],
-                        url="https://github.com/HrFemly/FemlyMusicBot",
+                        text=lang["W F ! 0.2"],
+                        url="https://t.me/worldfemly",
                     )
                 ]
             ]
