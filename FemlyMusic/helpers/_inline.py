@@ -152,7 +152,7 @@ class Inline:
             rows += [
                 [
                     self.ikb(
-                        text=lang["W F ! 0.2"],
+                        text=lang["W F 0.2"],
                         url="https://t.me/worldfemly",
                     )
                 ]
