@@ -6,6 +6,10 @@
 import asyncio
 import signal
 import importlib
+import os
+import threading
+from http.server import HTTPServer, BaseHTTPRequestHandler
+
 
 from FemlyMusic import (anon, app, config, db, logger,
                    stop, thumb, userbot, yt)
@@ -50,6 +54,19 @@ async def main():
     await idle()
     await stop()
 
+class DummyHandler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.end_headers()
+        self.wfile.write(b"Bot is running!")
+
+def run_dummy_server():
+    port = int(os.environ.get("PORT", 8080))
+    server = HTTPServer(("0.0.0.0", port), DummyHandler)
+    server.serve_forever()
+
+# बोट स्टार्ट होने से पहले बैकग्राउंड थ्रेड में इसे चलाएं
+threading.Thread(target=run_dummy_server, daemon=True).start()
 
 if __name__ == "__main__":
     try:
