@@ -22,10 +22,11 @@ class DummyLogger:
         pass
 
     def warning(self, msg):
-        pass
+        logger.warning("[yt-dlp] %s", msg)
 
     def error(self, msg):
-        pass
+        logger.error("[yt-dlp] %s", msg)
+
 
 class YouTube:
     def __init__(self):
@@ -47,9 +48,10 @@ class YouTube:
 
     def get_cookies(self):
         if not self.checked:
-            for file in os.listdir(self.cookie_dir):
-                if file.endswith(".txt"):
-                    self.cookies.append(f"{self.cookie_dir}/{file}")
+            if os.path.isdir(self.cookie_dir):
+                for file in os.listdir(self.cookie_dir):
+                    if file.endswith(".txt"):
+                        self.cookies.append(f"{self.cookie_dir}/{file}")
             self.checked = True
         if not self.cookies:
             if not self.warned:
@@ -60,6 +62,7 @@ class YouTube:
 
     async def save_cookies(self, urls: list[str]) -> None:
         logger.info("Saving cookies from urls...")
+        os.makedirs(self.cookie_dir, exist_ok=True)
         async with aiohttp.ClientSession() as session:
             for url in urls:
                 name = url.split("/")[-1]
@@ -121,6 +124,7 @@ class YouTube:
         return tracks
 
     async def download(self, video_id: str, video: bool = False) -> str | None:
+        os.makedirs("downloads", exist_ok=True)
         url = self.base + video_id
         ext = "mp4" if video else "webm"
         filename = f"downloads/{video_id}.{ext}"
@@ -145,24 +149,31 @@ class YouTube:
         if video:
             ydl_opts = {
                 **base_opts,
-                "format": "(bestvideo[height<=?720][width<=?1280][ext=mp4])+(bestaudio)",
+                "format": "bestvideo[height<=720][ext=mp4]+bestaudio[ext=m4a]/best[height<=720]/best",
                 "merge_output_format": "mp4",
             }
         else:
             ydl_opts = {
                 **base_opts,
-                "format": "bestaudio[ext=webm][acodec=opus]",
+                "format": "bestaudio[ext=webm][acodec=opus]/bestaudio/best",
             }
 
         def _download():
             with yt_dlp.YoutubeDL(ydl_opts) as ydl:
                 try:
-                    ydl.download([url])
-                except (yt_dlp.utils.DownloadError, yt_dlp.utils.ExtractorError):
+                    info = ydl.extract_info(url, download=True)
+                    path = ydl.prepare_filename(info)
+                    if video and not path.endswith(".mp4"):
+                        mp4_path = str(Path(path).with_suffix(".mp4"))
+                        if Path(mp4_path).exists():
+                            return mp4_path
+                    return path
+                except (yt_dlp.utils.DownloadError, yt_dlp.utils.ExtractorError) as ex:
+                    logger.warning("yt-dlp error for %s: %s", video_id, ex)
                     return None
                 except Exception as ex:
-                    logger.warning("Download failed: %s", ex)
+                    logger.warning("Download failed for %s: %s", video_id, ex)
                     return None
-            return filename
 
         return await asyncio.to_thread(_download)
+
