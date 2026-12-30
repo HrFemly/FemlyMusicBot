@@ -3,7 +3,7 @@ FROM python:3.13-slim
 WORKDIR /app
 
 RUN apt-get update -y \
-    && apt-get install -y --no-install-recommends ffmpeg curl unzip nodejs \
+    && apt-get install -y --no-install-recommends ffmpeg curl unzip git nodejs \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/* \
     && curl -fsSL https://deno.land/install.sh | sh
@@ -17,7 +17,7 @@ ENV PATH="/root/.local/bin:${PATH}"
 COPY pyproject.toml uv.lock ./
 
 RUN uv sync --frozen \
-    && uv pip install --upgrade --pre "yt-dlp[default]" yt-dlp-ejs
+    && uv pip install --upgrade --force-reinstall "yt-dlp[default] @ git+https://github.com/yt-dlp/yt-dlp.git" yt-dlp-ejs
 
 COPY . .
 
