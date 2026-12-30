@@ -1,1 +1,1 @@
-uv run python3 -m FemlyMusic
+uv run --no-sync python3 -m FemlyMusic
