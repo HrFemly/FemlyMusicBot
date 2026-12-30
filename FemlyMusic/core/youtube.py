@@ -150,7 +150,6 @@ class YouTube:
             "nocheckcertificate": True,
             "cookiefile": cookie,
             "format": fmt,
-            "js_runtimes": {"node": {}},
             "remote_components": ["ejs:github"],
         }
         if video:
@@ -174,4 +173,4 @@ class YouTube:
                     return None
 
         return await asyncio.to_thread(_download)
-
+        
