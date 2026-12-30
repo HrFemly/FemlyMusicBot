@@ -151,6 +151,7 @@ class YouTube:
             "cookiefile": cookie,
             "format": fmt,
             "js_runtimes": {"node": {}},
+            "remote_components": ["ejs:github"],
             "extractor_args": {
                 "youtube": {
                     "player_client": ["tv", "web_safari", "mweb"],
