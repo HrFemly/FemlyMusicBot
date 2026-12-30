@@ -152,11 +152,6 @@ class YouTube:
             "format": fmt,
             "js_runtimes": {"node": {}},
             "remote_components": ["ejs:github"],
-            "extractor_args": {
-                "youtube": {
-                    "player_client": ["tv", "web_safari", "mweb"],
-                }
-            },
         }
         if video:
             ydl_opts["merge_output_format"] = "mp4"
@@ -179,3 +174,4 @@ class YouTube:
                     return None
 
         return await asyncio.to_thread(_download)
+
