@@ -2,17 +2,15 @@ FROM python:3.13-slim
 
 WORKDIR /app
 
+# System packages install (bina curl | sh ke)
 RUN apt-get update -y \
     && apt-get install -y --no-install-recommends ffmpeg curl unzip git nodejs \
     && apt-get clean \
-    && rm -rf /var/lib/apt/lists/* \
-    && curl -fsSL https://deno.land/install.sh | sh
+    && rm -rf /var/lib/apt/lists/*
 
-ENV DENO_INSTALL="/root/.deno"
-ENV PATH="${DENO_INSTALL}/bin:${PATH}"
-
-RUN curl -Ls https://astral.sh/uv/install.sh | sh
-ENV PATH="/root/.local/bin:${PATH}"
+# Deno aur uv ko official Docker images se direct copy karein
+COPY --from=denoland/deno:bin /deno /usr/local/bin/deno
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
 
 COPY pyproject.toml uv.lock ./
 
