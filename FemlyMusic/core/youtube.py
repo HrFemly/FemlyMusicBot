@@ -133,7 +133,13 @@ class YouTube:
             return filename
 
         cookie = self.get_cookies()
-        base_opts = {
+        fmt = (
+            "bestvideo[height<=720][ext=mp4]+bestaudio[ext=m4a]/best[height<=720]/best"
+            if video
+            else "bestaudio[ext=webm][acodec=opus]/bestaudio/best"
+        )
+
+        common_opts = {
             "outtmpl": "downloads/%(id)s.%(ext)s",
             "quiet": True,
             "noplaylist": True,
@@ -142,41 +148,45 @@ class YouTube:
             "overwrites": False,
             "logger": DummyLogger(),
             "nocheckcertificate": True,
-            "cookiefile": cookie,
-            "extractor_args": {
-                "youtube": {
-                    "player_client": ["android_vr", "tv", "web"],
-                }
-            },
+            "format": fmt,
         }
-
         if video:
-            ydl_opts = {
-                **base_opts,
-                "format": "bestvideo[height<=720][ext=mp4]+bestaudio[ext=m4a]/best[height<=720]/best",
-                "merge_output_format": "mp4",
-            }
-        else:
-            ydl_opts = {
-                **base_opts,
-                "format": "bestaudio[ext=webm][acodec=opus]/bestaudio/best",
-            }
+            common_opts["merge_output_format"] = "mp4"
+
+        attempts = [
+            # Attempt 1: बिना cookies के android_vr (deno/JS challenge एरर से बचने के लिए)
+            {
+                **common_opts,
+                "cookiefile": None,
+                "extractor_args": {"youtube": {"player_client": ["android_vr"]}},
+            },
+        ]
+
+        # Attempt 2: अगर पहला फेल हो, तो cookies के साथ mweb / tv क्लाइंट
+        if cookie:
+            attempts.append(
+                {
+                    **common_opts,
+                    "cookiefile": cookie,
+                    "extractor_args": {"youtube": {"player_client": ["mweb", "tv"]}},
+                }
+            )
 
         def _download():
-            with yt_dlp.YoutubeDL(ydl_opts) as ydl:
-                try:
-                    info = ydl.extract_info(url, download=True)
-                    path = ydl.prepare_filename(info)
-                    if video and not path.endswith(".mp4"):
-                        mp4_path = str(Path(path).with_suffix(".mp4"))
-                        if Path(mp4_path).exists():
-                            return mp4_path
-                    return path
-                except (yt_dlp.utils.DownloadError, yt_dlp.utils.ExtractorError) as ex:
-                    logger.warning("yt-dlp error for %s: %s", video_id, ex)
-                    return None
-                except Exception as ex:
-                    logger.warning("Download failed for %s: %s", video_id, ex)
-                    return None
+            for idx, opts in enumerate(attempts, start=1):
+                with yt_dlp.YoutubeDL(opts) as ydl:
+                    try:
+                        info = ydl.extract_info(url, download=True)
+                        path = ydl.prepare_filename(info)
+                        if video and not path.endswith(".mp4"):
+                            mp4_path = str(Path(path).with_suffix(".mp4"))
+                            if Path(mp4_path).exists():
+                                return mp4_path
+                        return path
+                    except (yt_dlp.utils.DownloadError, yt_dlp.utils.ExtractorError) as ex:
+                        logger.warning("yt-dlp attempt %d failed for %s: %s", idx, video_id, ex)
+                    except Exception as ex:
+                        logger.warning("Download attempt %d failed for %s: %s", idx, video_id, ex)
+            return None
 
         return await asyncio.to_thread(_download)
