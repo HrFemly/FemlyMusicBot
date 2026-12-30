@@ -150,6 +150,7 @@ class YouTube:
             "nocheckcertificate": True,
             "cookiefile": cookie,
             "format": fmt,
+            "js_runtimes": {"node": {}},
             "extractor_args": {
                 "youtube": {
                     "player_client": ["tv", "web_safari", "mweb"],
