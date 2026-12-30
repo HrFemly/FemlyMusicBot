@@ -143,7 +143,11 @@ class YouTube:
             "logger": DummyLogger(),
             "nocheckcertificate": True,
             "cookiefile": cookie,
-            "remote_components": ["ejs:github"],
+            "extractor_args": {
+                "youtube": {
+                    "player_client": ["android_vr", "tv", "web"],
+                }
+            },
         }
 
         if video:
@@ -176,4 +180,3 @@ class YouTube:
                     return None
 
         return await asyncio.to_thread(_download)
-
