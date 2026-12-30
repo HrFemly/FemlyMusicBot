@@ -7,7 +7,7 @@ from ntgcalls import (ConnectionNotFound, TelegramServerError,
                       RTMPStreamingUnsupported, ConnectionError,
                       TransportParseException)
 from pyrogram.errors import (ChatSendMediaForbidden, ChatSendPhotosForbidden,
-                             MessageIdInvalid)
+                             MessageIdInvalid, FilePartMissing)
 from pyrogram.types import InputMediaPhoto, Message
 from pytgcalls import PyTgCalls, exceptions, types
 from pytgcalls.pytgcalls_session import PyTgCallsSession
@@ -112,20 +112,43 @@ class TgCall(PyTgCalls):
                     else:
                         await message.edit_text(text, reply_markup=keyboard)
                 except (ChatSendMediaForbidden, ChatSendPhotosForbidden, MessageIdInvalid):
-                    if _thumb:
-                        sent = await app.send_photo(
-                            chat_id=chat_id,
-                            photo=_thumb,
-                            caption=text,
-                            reply_markup=keyboard,
-                        )
-                    else:
+                    try:
+                        if _thumb:
+                            sent = await app.send_photo(
+                                chat_id=chat_id,
+                                photo=_thumb,
+                                caption=text,
+                                reply_markup=keyboard,
+                            )
+                        else:
+                            sent = await app.send_message(
+                                chat_id=chat_id,
+                                text=text,
+                                reply_markup=keyboard,
+                            )
+                        media.message_id = sent.id
+                    except Exception as ex:
+                        logger.warning("Fallback photo failed, sending text: %s", ex)
                         sent = await app.send_message(
                             chat_id=chat_id,
                             text=text,
                             reply_markup=keyboard,
                         )
-                    media.message_id = sent.id
+                        media.message_id = sent.id
+                except (FilePartMissing, TimeoutError, Exception) as ex:
+                    logger.warning("Thumbnail upload failed, falling back to text: %s", ex)
+                    try:
+                        await message.edit_text(text, reply_markup=keyboard)
+                    except Exception:
+                        try:
+                            sent = await app.send_message(
+                                chat_id=chat_id,
+                                text=text,
+                                reply_markup=keyboard,
+                            )
+                            media.message_id = sent.id
+                        except Exception:
+                            pass
         except FileNotFoundError:
             await message.edit_text(_lang["error_no_file"].format(config.SUPPORT_CHAT))
             media.message_id = 0
